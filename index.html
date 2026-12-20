@@ -148,7 +148,7 @@ body .tensor-panel:is(*,#quarto-content):is(*,#quarto-sidebar):is(*,#TOC) .matri
 距離と「大きさ」がどのように対応するかを見ます.</p>
 </div><div class="piece" data-piece="3"><p>なお, 著者は原論文の証明を全て検証したわけではありません.
 本ノートは,
-「統計・機械学習の数理 Advent Calendar 2026」の記事向けに,
+「<a href="https://adventar.org/calendars/12964">統計・機械学習の数理 Advent Calendar 2026</a>」の記事向けに,
 結果をどのように解釈できるか,
 また, 既存の結果とどのようなつながりがあるかを整理したものです.</p>
 </div></article><article id="ch-tensor"><div class="piece" data-piece="0"><h1>1　個票から分割表へ, そしてテンソルへ</h1>
@@ -1272,7 +1272,7 @@ for(const host of document.querySelectorAll('.lab')){
   }
   function render(){
    work.innerHTML='<div class="product-step" role="heading" aria-level="4" style="margin:1.2em 0 .5em;font-weight:700">Step 3　テンソル S の成分の指定</div>'+
-    '<div>図のマスを押すか、スライダーで添え字を選び、成分の値を入力します。</div>'+
+    '<div>図のセルをクリックするか、スライダーで添え字を選び、成分の値を入力します。</div>'+
     '<div class="controls" style="margin:.65em 0"><button data-fill="zero">すべて 0</button><button data-fill="unit">すべて 1</button><button data-fill="diag">対角成分だけ 1</button><button data-fill="random">ランダム</button></div>'+
     s.map((n,j)=>'<label class="dim-row"><span>添え字 '+letter(j)+'</span><input type="range" aria-label="添え字 i'+(j+1)+'" data-coordinate-index="'+j+'" min="1" max="'+n+'" '+(n===1?'disabled':'')+'><output></output></label>').join('')+
     '<label class="dual-input"><span data-name></span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" style="width:9em" data-value></label><div data-map></div>'+
@@ -1339,7 +1339,7 @@ for(const host of document.querySelectorAll('.lab')){
    const check=terms.map((a,k)=>'<div>'+L(k)+'　'+a.map((v,j)=>factor(v[idx[j]])).join(' × ')+(s.length>1?' = '+fmt(products[k]):'')+'</div>').join('');
    const sum='S = '+(count?terms.map((_,i)=>L(i)).join(' + '):'0');
    const dst=work.querySelector('.result');
-   const comparison=count?'<div style="margin:1em 0 .3em"><strong>'+sum+'</strong></div><div>図を押すと、すべての図で同じ位置を選択できます。</div><div data-compare style="display:flex;flex-wrap:wrap;justify-content:center;gap:.65em;margin:.65em 0">'+
+   const comparison=count?'<div style="margin:1em 0 .3em"><strong>'+sum+'</strong></div><div>図をクリックすると、すべての図で同じ位置を選択できます。</div><div data-compare style="display:flex;flex-wrap:wrap;justify-content:center;gap:.65em;margin:.65em 0">'+
     list(count+1).map(i=>'<div style="flex:1 1 '+(i?'17em':'100%')+';max-width:100%;background:white;padding:.35em 0;min-width:0"><strong>'+(i?L(i-1):'S')+'</strong><div data-plot></div></div>').join('')+'</div><div data-note></div>':'<div>S = 0</div>';
    dst.innerHTML='<strong>'+status+'</strong><div>'+text+'</div>'+comparison+
     (count?'<div style="margin-top:1em"><strong>最小項数の CP 分解（'+count+' 項）</strong></div><div>太字は選択した成分の計算に使う値です。</div><div style="max-height:20em;overflow:auto">'+expression+'</div>':'')+
@@ -1389,7 +1389,7 @@ for(const host of document.querySelectorAll('.lab')){
   }
   function render(){
    work.innerHTML='<div class="product-step" role="heading" aria-level="4" style="margin:1.2em 0 .5em;font-weight:700">Step 3　テンソル S の成分の指定</div>'+
-    '<div>図のマスを押すか、スライダーで添え字を選び、成分の値を入力します。</div>'+
+    '<div>図のセルをクリックするか、スライダーで添え字を選び、成分の値を入力します。</div>'+
     '<div class="controls" style="margin:.65em 0"><button data-fill="zero">すべて 0</button><button data-fill="unit">すべて 1</button><button data-fill="diag">対角成分だけ 1</button><button data-fill="random">ランダム</button></div>'+
     s.map((n,j)=>'<label class="dim-row"><span>添え字 '+letter(j)+'</span><input type="range" aria-label="添え字 i'+(j+1)+'" data-coordinate-index="'+j+'" min="1" max="'+n+'" '+(n===1?'disabled':'')+'><output></output></label>').join('')+
     '<label class="dual-input"><span data-name></span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" style="width:9em" data-value></label><div data-map></div>'+
@@ -1482,7 +1482,7 @@ for(const host of document.querySelectorAll('.lab')){
     return '<div style="padding:.75em 0;border-top:1px solid #ccc" data-mode="'+j+'"><div>'+heading+'</div><div class="wide"><table class="matrix" aria-label="第 '+(j+1)+' 添え字を行にした行列"><thead><tr><th></th>'+header+'</tr></thead><tbody>'+rows+'</tbody></table></div><strong>F<sub>'+(j+1)+'</sub>(S) = '+ranks[j]+'</strong></div>';
    }).join('');
    const old=[...dst.querySelectorAll('.wide')].map(e=>e.scrollLeft);
-   dst.innerHTML='<div style="text-align:center"><div>図や行列のマスを押すと、同じ成分がすべての表示で黒くなります。</div><p>'+name+' = '+values[pos]+'</p>'+matrices+
+   dst.innerHTML='<div style="text-align:center"><div>図や行列のセルをクリックすると、同じ成分がすべての表示で黒くなります。</div><p>'+name+' = '+values[pos]+'</p>'+matrices+
     '<div class="answer" aria-live="polite"><strong>Tucker ランク</strong><br>('+s.map((_,j)=>'F<sub>'+(j+1)+'</sub>(S)').join(', ')+') = ('+ranks.join(', ')+')</div></div>';
    dst.querySelectorAll('.wide').forEach((pane,j)=>{
     pane.scrollLeft=old[j]||0;
@@ -1522,7 +1522,7 @@ for(const host of document.querySelectorAll('.lab')){
  }
  function productInput(work,values){
   components=values.map(a=>a.map(String));
-  work.innerHTML='<div class="product-step" role="heading" aria-level="4" style="margin:1.2em 0 .5em;font-weight:700">Step 3　要素の指定</div><div class="hint" style="margin-top:0">初期値は 1〜9 のランダムな整数です。スライダーを動かすか、図の数値を押して成分を選びます。黒いマスが選択中の成分です。</div>'+
+  work.innerHTML='<div class="product-step" role="heading" aria-level="4" style="margin:1.2em 0 .5em;font-weight:700">Step 3　要素の指定</div><div class="hint" style="margin-top:0">初期値は 1〜9 のランダムな整数です。スライダーを動かすか、図の数値をクリックして成分を選びます。黒いセルが選択中の成分です。</div>'+
    '<div class="dim-set">'+shapes.map((a,t)=>{
     const name='AB'[t],letter='ij'[t];
     return '<div class="dim-block" data-operand="'+t+'"><strong>'+name+'　'+dim(a)+'</strong><div>'+
@@ -1923,7 +1923,7 @@ function spectralPanel(root){
   if(!cuts.some(c=>c.join(',')===cut.join(',')))cut=[d-1];
   at=dims.map((s,t)=>s.map((v,j)=>Math.min(v-1,at[t][j]??0)));
   work.innerHTML=step(3,'テンソル S と P の成分の指定')+
-   '<div>図のマスを押すか、スライダーで添え字を選んで値を入力します。初期値は 1〜9 の整数です。分数は 1/3 のように入力できます。</div>'+
+   '<div>図のセルをクリックするか、スライダーで添え字を選んで値を入力します。初期値は 1〜9 の整数です。分数は 1/3 のように入力できます。</div>'+
    '<div class="controls"><button data-example-w></button></div>'+
    '<div class="dim-set" style="margin-top:.6em">'+[0,1].map(t=>'<div class="dim-block"><strong>'+labels[t]+'　'+dim(dims[t])+'</strong>'+sliders(t)+
    '<label class="dual-input"><span data-name></span><input type="text" data-value="'+t+'" autocomplete="off" spellcheck="false" style="width:8em"></label><div data-map></div></div>').join('')+'</div>'+
@@ -1937,7 +1937,7 @@ function spectralPanel(root){
    step(5,'spectral point の 5 つの公理の確認')+
    '<style>#try-spectral .axlayers td.chosen{background:#242424!important;color:white!important}#try-spectral .result{container-type:inline-size}#try-spectral .axcompare{display:grid;grid-template-columns:minmax(0,1fr) 1.6em minmax(0,1fr);grid-template-areas:"l . r" "lf op rf";row-gap:.45em;margin-top:.7em}#try-spectral .axleft,#try-spectral .axright{background:white;padding:.4em .15em;min-width:0;align-content:center}#try-spectral .axleft{grid-area:l}#try-spectral .axright{grid-area:r}#try-spectral .axlf{grid-area:lf}#try-spectral .axrf{grid-area:rf}#try-spectral .axsign{grid-area:op}#try-spectral .axlayers{display:flex;flex-wrap:wrap;justify-content:center;gap:.65em;overflow:auto;padding:.35em 0}#try-spectral .axlayers>div{max-width:100%;overflow:auto}#try-spectral .axlayers td{min-width:1.85em;padding:.12em .18em}#try-spectral [data-picture] svg{height:auto!important}@container(min-width:571px){#try-spectral .axcompare.large{grid-template-columns:minmax(0,1.55fr) 1.5em minmax(0,1fr)}}@container(max-width:570px){#try-spectral .axcompare{grid-template-columns:minmax(0,1fr);grid-template-areas:"l" "lf" "op" "r" "rf"}}</style>'+
    '<div class="controls" role="group" aria-label="公理の選択">'+titles.map((t,i)=>'<button data-axiom="'+i+'">'+(i+1)+'　'+t+'</button>').join('')+'</div>'+
-   '<div>図のマスを押して、選んだ成分と左右の値を比べます。</div><div data-mono></div><label data-diag class="dual-input">対角テンソルの r <input type="number" name="r" min="1" max="2" value="'+r+'"><input type="range" class="slide-val" min="1" max="'+2+'" value="'+r+'" data-range aria-label="対角テンソルの r"></label>'+
+   '<div>図のセルをクリックして、選んだ成分と左右の値を比べます。</div><div data-mono></div><label data-diag class="dual-input">対角テンソルの r <input type="number" name="r" min="1" max="2" value="'+r+'"><input type="range" class="slide-val" min="1" max="'+2+'" value="'+r+'" data-range aria-label="対角テンソルの r"></label>'+
    '<div class="controls"><button data-zoom>図を拡大</button></div><div class="result" aria-live="polite"></div></div>';
   get('cut').value=cut.join(',');renderLinear();
   work.querySelectorAll('[data-value]').forEach(el=>el.onblur=()=>{if(el.hasAttribute('aria-invalid'))show()});
@@ -2971,7 +2971,7 @@ function wirePanel(root){
    step(3,'以下を spectral point として利用')+
    '<div class="controls"><select data-mode aria-label="利用する spectral point"></select></div>'+
    step(4,'擬距離行列')+
-   '<div style="margin-bottom:.75em">Step 2 で選んだ wire に対応するマスを黒で表示します。</div><div data-dist aria-live="polite"></div>';
+   '<div style="margin-bottom:.75em">Step 2 で選んだ wire に対応するセルを黒で表示します。</div><div data-dist aria-live="polite"></div>';
   setup();update();
  }
  function picker(){
@@ -2983,9 +2983,9 @@ function wirePanel(root){
    return '<td><button data-pair="'+r+','+c+'" aria-label="第 '+(r+1)+' 添え字と第 '+(c+1)+' 添え字" aria-pressed="'+active+'" '+(mirror?'data-symmetric':'')+'>'+wire(r,c)+'</button></td>';
   }).join('')+'</tr>').join('');
   const table='<div class="wide"><table class="matrix wirepick" aria-label="wire の選択行列"><thead><tr><th>i ＼ j</th>'+head+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
-  area.innerHTML='<div>行 i と列 j の交わるマスを押します。対角の「—」は選択できません。</div>'+
+  area.innerHTML='<div>行 i と列 j の交わるセルをクリックします。対角の「—」は選択できません。</div>'+
    '<div class="'+(d===3?'wirelayout':'')+'"><div style="min-width:0">'+table+'</div>'+(d===3?cube():'')+'</div>'+
-   (d===3&&i!==j?'<div>箱の W を押しても選べます。黒い線は、成分が 1 になる 2 つの位置を結んでいます。</div>':'');
+   (d===3&&i!==j?'<div>箱の W をクリックしても選べます。黒い線は、成分が 1 になる 2 つの位置を結んでいます。</div>':'');
   markPair(area);
   const sc=area.querySelector('.wide');
   sc.scrollLeft=prev;
@@ -3074,7 +3074,7 @@ function deltaPanel(root){
    step(1,'テンソルの階数と添え字集合 J の設定')+
    '<label class="dim-row"><span>階数 d</span><input data-d type="range" min="2" max="3" value="3"><output></output></label><div data-J></div>'+
    step(2,'値を共有する添え字の集合 A の選択')+
-   '<div>小箱を押すと、中に書かれた集合が A になります。軸名を押すと、その添え字だけを追加・解除できます。</div>'+
+   '<div>小箱をクリックすると、中に書かれた集合が A になります。軸名をクリックすると、その添え字だけを追加・解除できます。</div>'+
    '<style>#try-delta .subset-box{position:relative;width:100%;max-width:440px;margin:auto}#try-delta .subset-box button{position:absolute;transform:translate(-50%,-50%);padding:.1em .2em;white-space:nowrap;line-height:1.3}#try-delta .subset-box [data-subset]{border:1px solid #777;border-radius:2px;box-shadow:2px -2px #ccc,4px -4px #aaa;width:22%;min-width:3.55em;min-height:2.25em}#try-delta .subset-box [data-subset][aria-pressed=true]{color:white!important}#try-delta .subset-box [data-pick]{border:1px dashed #555}#try-delta .subset-box [data-pick][aria-pressed=true]{border:2px solid #222;font-weight:bold;background:#eee;color:black!important}#try-delta [data-members]{display:block;container-type:inline-size}@container(max-width:365px){#try-delta .subset-box:has([data-subset="7"]) [data-pick][data-j="1"]{top:71%!important;left:auto!important;right:0;transform:translateY(-50%)}}#try-delta [data-picture] rect{cursor:pointer}</style>'+
    '<div data-members role="group" aria-label="集合 A の選択"></div>'+
    '<div class="result" style="text-align:center" data-selected aria-live="polite"></div>'+
@@ -3316,7 +3316,7 @@ function deltaPanel(root){
   const name=t=>t.length===1?String(t[0]+1):tuple(t);
   const k=j+1,rank2=ranks[j],rankQ=rank2===2?Q:1;
   const pair=tuple(x)+'　↔　行 '+(x[j]+1)+'、列 '+name(columns[col]);
-  mat.innerHTML='<div style="text-align:center;margin-top:.7em">箱または行列のマスを押すと、対応する成分が黒くなります。</div>'+
+  mat.innerHTML='<div style="text-align:center;margin-top:.7em">箱または行列のセルをクリックすると、対応する成分が黒くなります。</div>'+
    '<div class="foldpair"><div><strong>'+D(2)+'</strong><div data-foldbox></div></div><div class="foldarrow" aria-hidden="true">→</div>'+
    '<div><strong>第 '+k+' 添え字で展開</strong>'+matrix(grid,columns.map(name),list(s[j]).map(t=>t+1),x[j]*columns.length+col)+'</div></div>'+
    '<div style="text-align:center" aria-live="polite">'+pair+'　成分の値 '+v[pick2]+'</div>'+
@@ -3348,7 +3348,7 @@ function deltaPanel(root){
    '#try-delta [data-sets53] button{border:0;background:transparent;padding:0;min-height:1.7em;text-align:left;white-space:nowrap}'+
    '#try-delta [data-sets53] tr[data-active] :is(button,td:last-child){font-weight:bold}</style>'+
    '<div style="margin-top:1em"><strong>部分集合ごとの '+df+' の値</strong></div>'+
-   '<div>● は A に含まれる添え字、○ は含まれない添え字です。行を押すと、Step 2 以降の表示が切り替わります。</div>'+
+   '<div>● は A に含まれる添え字、○ は含まれない添え字です。行をクリックすると、Step 2 以降の表示が切り替わります。</div>'+
    '<table aria-label="部分集合ごとの δ F の値"><thead><tr><th scope="col">部分集合</th>'+
    list(d).map(j=>'<th scope="col">'+(j+1)+'</th>').join('')+'<th scope="col">'+df+'(A)</th></tr></thead><tbody>'+
    masks.map((m,i)=>{
@@ -3387,7 +3387,7 @@ function deltaPanel(root){
   pick2=Q===2&&A.length?pos(list(d).map(t=>A.includes(t)?2:1),list(d).map(t=>A.includes(t)?a:0)):0;
   get('[data-nonempty]').hidden=!A.length;get('[data-empty]').hidden=!!A.length;
   shape=list(d).map(j=>A.includes(j)?Q:1);
-  get('[data-shape]').innerHTML='<div style="overflow-wrap:anywhere">'+D(Q)+' の形　'+dim(shape)+'</div><div>数字のある小箱を押すと、選んだ成分が黒くなります。灰色は 1、白は 0 です。</div>'+
+  get('[data-shape]').innerHTML='<div style="overflow-wrap:anywhere">'+D(Q)+' の形　'+dim(shape)+'</div><div>数字のある小箱をクリックすると、選んだ成分が黒くなります。灰色は 1、白は 0 です。</div>'+
    (Q>1&&A.length<d?'<div style="margin-top:.35em">'+list(d).filter(j=>!A.includes(j)).map(j=>idx(j)+' = 1').join('、')+' に固定します。薄い点線の小箱はテンソルの範囲外です。</div>':'');
   coord=null;picture();fold();compare();
  }
@@ -3609,7 +3609,7 @@ function semiPanel(root){
  '<div style="flex:2 1 19em;min-width:0;max-width:29em"><svg data-plane role="group" aria-label="点の配置" viewBox="0 0 400 360" style="width:100%;display:block;overflow:visible"></svg></div>'+
  '<div style="flex:1 1 12em;max-width:19em"><div data-coords></div><div role="alert" data-warning></div><div class="controls"><button data-restore>点を初期位置に戻す</button></div></div></div>'+
  step(3,'diversity の選択と δ の計算')+
- '<div>Bryant and Tupper '+ref(20)+' '+ref(21)+' の例から初期値を選びます。座標を変えるか選択ボタンを押すと、表の全ての値を計算し直します。</div>'+
+ '<div>Bryant and Tupper '+ref(20)+' '+ref(21)+' の例から初期値を選びます。座標を変えるか選択ボタンをクリックすると、表の全ての値を計算し直します。</div>'+
  group(Object.entries(namesD).map(([k,v])=>'<button data-init="'+k+'">'+v+'</button>').join('')+'<button data-init="zero">全て 0</button>')+
  '<details data-guide><summary style="cursor:pointer;font-weight:600"></summary><div data-explain></div></details>'+
  '<div data-distance class="result"></div>'+
@@ -3882,7 +3882,7 @@ function pricePanel(root){
   at=dims.map((d,t)=>d.map((v,j)=>Math.min(v-1,at[t][j]??0)));
   select(src,at[src]);
   work.innerHTML=step(3,'テンソル S と P の成分の指定')+
-   '<div>図のマスを押すか、スライダーで添え字を選んで値を入力します。初期値は 1〜9 の整数です。分数は 1/3 のように入力できます。</div>'+
+   '<div>図のセルをクリックするか、スライダーで添え字を選んで値を入力します。初期値は 1〜9 の整数です。分数は 1/3 のように入力できます。</div>'+
    '<div class="dim-set" style="margin-top:.6em">'+[0,1].map(t=>'<div class="dim-block"><strong>'+labels[t]+'　'+dim(dims[t])+'</strong>'+sliders(t)+
    '<label class="dual-input"><span data-name></span><input type="text" data-value="'+t+'" autocomplete="off" spellcheck="false" style="width:8em"></label><div data-map></div><div class="controls"><button data-zero="'+t+'">'+labels[t]+' を零テンソルにする</button></div></div>').join('')+'</div>'+
    '<div role="alert" data-error></div><div class="result">'+step(4,'spectral point F の選択と price の確認')+
@@ -4039,11 +4039,11 @@ function directSumPanel(root){
   at=dims.map((d,t)=>d.map((v,j)=>Math.min(v-1,at[t][j]??0)));
   select(src,at[src]);
   work.innerHTML=step(3,'テンソル S と P の成分の指定')+
-   '<div>図のマスを押すか、スライダーで添え字を選んで値を入力します。初期値は 1〜9 の整数です。分数は 1/3 のように入力できます。</div>'+
+   '<div>図のセルをクリックするか、スライダーで添え字を選んで値を入力します。初期値は 1〜9 の整数です。分数は 1/3 のように入力できます。</div>'+
    '<div class="dim-set" style="margin-top:.6em">'+[0,1].map(t=>'<div class="dim-block"><strong>'+labels[t]+'　'+dim(dims[t])+'</strong>'+sliders(t)+
    '<label class="dual-input"><span data-name></span><input type="text" data-value="'+t+'" autocomplete="off" spellcheck="false" style="width:8em"></label><div data-map></div></div>').join('')+'</div>'+
    '<div role="alert" data-error></div>'+step(4,'直和 S ⊕ P の確認')+
-   '<div>白いマスは S、灰色のマスは P の成分です。薄い点線のマスは常に 0 です。黒いマスは選択中の成分です。</div>'+
+   '<div>白いセルは S、灰色のセルは P の成分です。薄い点線のセルは常に 0 です。黒いセルは選択中の成分です。</div>'+
    sliders(2)+'<div class="result"><strong>S ⊕ P　'+dim(dims[2])+'</strong><div class="answer" aria-live="polite"></div><div data-map></div></div>';
   work.querySelectorAll('[data-value]').forEach(el=>el.onblur=()=>{if(el.hasAttribute('aria-invalid'))show()});
   work.oninput=e=>{
@@ -4147,7 +4147,7 @@ function restrictionPanel(root){
  }
  function render(){
   work.innerHTML=step(3,'テンソル P の成分の指定')+
-   '<div>図のマスを押すか、スライダーで添え字を選んで値を入力します。分数は 1/3 のように入力できます。</div>'+
+   '<div>図のセルをクリックするか、スライダーで添え字を選んで値を入力します。分数は 1/3 のように入力できます。</div>'+
    '<div class="controls" style="margin:.65em 0"><button data-fill="zero">すべて 0</button><button data-fill="unit">すべて 1</button><button data-fill="diag">対角成分だけ 1</button><button data-fill="random">ランダム</button></div>'+
    sliders(0)+'<label class="dual-input"><span data-name></span><input type="text" data-value style="width:9em" autocomplete="off"></label><div data-map></div>'+
    step(4,'変換行列の設定')+'<div>各行列の成分を直接編集できます。枠で囲んだ成分は、選択した P の成分が S の成分にどれだけ寄与するかを決めます。</div>'+
@@ -4710,5 +4710,5 @@ for(const host of document.querySelectorAll('.extra[data-example]')){
   initial();draw();
  }
 })
-/* TG options */({"product":{"title":"インタラクティブモード：二つのテンソルの積"},"cp":{"title":"インタラクティブモード： CP 分解と CP ランク"},"tucker":{"title":"インタラクティブモード： 行列化と Tucker ランク"},"restriction":{"title":"インタラクティブモード： restriction","steps":{"3":{"notes":[["各行列の成分を直接編集できます。枠で囲んだ成分は、選択した P の成分が S の成分にどれだけ寄与するかを決めます。","各行列の成分を直接設定できます。"]]}}},"sum":{"title":"インタラクティブモード： 直和","steps":{"2":{"notes":[["図のマスを押すか、スライダーで添え字を選んで値を入力します。初期値は 1〜9 の整数です。分数は 1/3 のように入力できます。","図のセルを押すか、スライダーで添え字を選んで値を入力します。初期値は 1〜9 の整数です。分数は 1/3 のように入力できます。"]]},"3":{"notes":[["白いマスは S、灰色のマスは P の成分です。薄い点線のマスは常に 0 です。黒いマスは選択中の成分です。","白いセルは S、灰色のセルは P の成分です。薄い点線のセルは常に 0 です。黒いセルは選択中の成分です。"]]}}},"spectral":{"title":"インタラクティブモード： Tucker ランクと CP ランクと公理","steps":{"2":{"notes":[["図のマスを押すか、スライダーで添え字を選んで値を入力します。初期値は 1〜9 の整数です。分数は 1/3 のように入力できます。","図のセルを押すか、スライダーで添え字を選んで値を入力します。初期値は 1〜9 の整数です。分数は 1/3 のように入力できます。"]]},"4":{"notes":[["図のマスを押して、選んだ成分と左右の値を比べます。","図のセルを押して、選んだ成分と左右の値を比べます。"]]}}},"axes":{"title":"インタラクティブモード：添え字と値","steps":{"1":{"notes":[["小箱をクリックすると、その位置に対応する添え字の値が表示されます。","セルをクリックすると、その位置に対応する添え字の値が表示されます。"]]}}},"semi":{"title":"インタラクティブモード： Semidiversity と diversity"},"delta":{"title":"インタラクティブモード：spectral point から定まる集合関数","steps":{"1":{"notes":[["小箱を押すと、中に書かれた集合が A になります。軸名を押すと、その添え字だけを追加・解除できます。","セルを押すと、中に書かれた集合が A になります。添え字名を押すと、その添え字だけを追加・解除できます。"]]}}},"wire":{"title":"インタラクティブモード：Wire と擬距離","steps":{"3":{"notes":[["Step 2 で選んだ wire に対応するマスを黒で表示します。","Step 2 で選んだ wire に対応するセルを黒で表示します。"]]}}},"mean":{"title":"インタラクティブモード：平均幅"},"triangle":{"title":"インタラクティブモード：三角形配置が誘導する spectral point","steps":{"0":{"text":"座標 (添え字) の次元の設定"}}},"minkowski":{"title":"インタラクティブモード： Minkowski 和と平均幅"},"stiefel":{"title":"インタラクティブモード： Stiefel 多様体上の一様分布からのサンプリング"}});
+/* TG options */({"product":{"title":"インタラクティブモード：二つのテンソルの積","steps":{"0":{"notes":[["積を 3 階までで表示します。片方を 2 階にすると、もう片方は 1 階になります。","テンソル積を 3 階までで表示します。\n片方を 2 階にすると、もう片方は 1 階になります。"]]},"2":{"notes":[["初期値は 1〜9 のランダムな整数です。スライダーを動かすか、図の数値をクリックして成分を選びます。黒いセルが選択中の成分です。","初期値は 1〜9 のランダムな整数です。\nスライダーを動かすか、図の数値をクリックして成分を選びます。\n黒いセルが選択中の成分です。"]]}}},"cp":{"title":"インタラクティブモード： CP 分解と CP ランク","steps":{"0":{"notes":[["階数 d は 1〜3 です。S を単純テンソルの和で表すときの最小の項数が CP ランクです。","階数 d は 1〜3 です。\nS を単純テンソルの和 ((2)式の形) で表すときの最小の項数が CP ランクです。"]]},"2":{"notes":[["図のセルをクリックするか、スライダーで添え字を選び、成分の値を入力します。","セルをクリックするか、スライダーで添え字を選び、成分の値を入力します。"]]}}},"tucker":{"title":"インタラクティブモード： 行列化と Tucker ランク","steps":{"0":{"notes":[["階数 d は 1〜3 です。各添え字の次元は 1〜12、全体で 512 成分まで指定できます。","階数 d は 1〜3 です。\n各添え字の次元は 1〜12、全体で 512 成分まで指定できます。"]]},"2":{"notes":[["図のセルをクリックするか、スライダーで添え字を選び、成分の値を入力します。","セルをクリックするか、スライダーで添え字を選び、成分の値を入力します。"]]}}},"restriction":{"title":"インタラクティブモード： restriction","steps":{"0":{"notes":[["階数 d は 1〜3 です。各添え字の次元は 1〜12、全体で 512 成分まで指定できます。","階数 d は 1〜3 です。\n各添え字の次元は 1〜12、全体で 512 成分まで指定できます。"]]},"2":{"notes":[["図のセルをクリックするか、スライダーで添え字を選んで値を入力します。分数は 1/3 のように入力できます。","セルをクリックするか、スライダーで添え字を選んで値を入力します。\n分数は 1/3 のように入力できます。"]]},"3":{"notes":[["各行列の成分を直接編集できます。枠で囲んだ成分は、選択した P の成分が S の成分にどれだけ寄与するかを決めます。","各行列の成分を直接設定できます。"]]}}},"sum":{"title":"インタラクティブモード： 直和","steps":{"0":{"notes":[["S と P の階数 d は共通で 1〜3 です。各添え字の次元は 1〜12、各入力は 512 成分までです。","S と P の階数 d は共通で 1〜3 です。\n各添え字の次元は 1〜12、各入力は 512 成分までです。"]]},"2":{"notes":[["図のセルをクリックするか、スライダーで添え字を選んで値を入力します。初期値は 1〜9 の整数です。分数は 1/3 のように入力できます。","セルをクリックするか、スライダーで添え字を選んで値を入力します。\n初期値は 1〜9 の整数です。\n分数は 1/3 のように入力できます。"]]},"3":{"notes":[["白いセルは S、灰色のセルは P の成分です。薄い点線のセルは常に 0 です。黒いセルは選択中の成分です。","白いセルは S、灰色のセルは P の成分です。\n薄い点線のセルは常に 0 です。\n黒いセルは選択中の成分です。"]]}}},"spectral":{"title":"インタラクティブモード： Tucker ランクと CP ランクと公理","steps":{"2":{"notes":[["図のセルをクリックするか、スライダーで添え字を選んで値を入力します。初期値は 1〜9 の整数です。分数は 1/3 のように入力できます。","セルをクリックするか、スライダーで添え字を選んで値を入力します。\n初期値は 1〜9 の整数です。\n分数は 1/3 のように入力できます。"]]},"4":{"notes":[["図のセルをクリックして、選んだ成分と左右の値を比べます。","セルをクリックして、選んだ成分と左右の値を比べます。"]]}}},"axes":{"title":"インタラクティブモード：添え字と値","steps":{"1":{"notes":[["小箱をクリックすると、その位置に対応する添え字の値が表示されます。","セルをクリックすると、その位置に対応する添え字の値が表示されます。"]]}}},"semi":{"title":"インタラクティブモード： Semidiversity と diversity","steps":{"1":{"notes":[["点をドラッグするか、座標を直接入力します。点を重ねることもできます。","点をドラッグするか、座標を直接入力します。\n点を重ねることもできます。"]]},"2":{"notes":[["Bryant and Tupper [20] [21] の例から初期値を選びます。座標を変えるか選択ボタンをクリックすると、表の全ての値を計算し直します。","Bryant and Tupper [20] [21] の例から初期値を選びます。\n座標を変えるか選択ボタンをクリックすると、表の全ての値を計算し直します。"],["● は部分集合に含む要素、○ は含まない要素です。右端に δ の値を入力します。","● は部分集合に含む要素、○ は含まない要素です。\n右端に δ の値を入力します。"]]},"3":{"notes":[["各行で要素を選びます。同じ要素を複数の集合に入れることもできます。","各行で要素を選びます。\n同じ要素を複数の集合に入れることもできます。"]]}}},"delta":{"title":"インタラクティブモード：spectral point から定まる集合関数","steps":{"1":{"notes":[["小箱をクリックすると、中に書かれた集合が A になります。軸名をクリックすると、その添え字だけを追加・解除できます。","セルをクリックすると、中に書かれた集合が A になります。\n添え字名をクリックすると、その添え字だけを追加・解除できます。"]]}}},"wire":{"title":"インタラクティブモード：Wire と擬距離","steps":{"3":{"notes":[["Step 2 で選んだ wire に対応するセルを黒で表示します。","Step 2 で選んだ wire に対応するセルを黒で表示します。"]]}}},"mean":{"title":"インタラクティブモード：平均幅","steps":{"2":{"notes":[["矢印は射影方向、太線は射影された点の範囲です。黒い大きな点で内積が最大になります。","矢印は射影方向、太線は射影された点の範囲です。\n黒い大きな点で内積が最大になります。"]]},"3":{"text":"平均幅のモンテカルロ平均による推定"}}},"triangle":{"title":"インタラクティブモード：三角形配置が誘導する spectral point","steps":{"0":{"text":"座標 (添え字) の次元の設定"}}},"minkowski":{"title":"インタラクティブモード： Minkowski 和と平均幅"},"stiefel":{"title":"インタラクティブモード： Stiefel 多様体上の一様分布からのサンプリング","steps":{"1":{"notes":[["球をドラッグすると視点が変わります。破線は奥向きのベクトルです。","球をドラッグすると視点が変わります。\n破線は奥向きのベクトルです。"]]}}}});
 /* end TG settings */</script><script></script></body></html>
