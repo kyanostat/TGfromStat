@@ -731,7 +731,7 @@ price は restriction に関する非増加性をもち, さらに,
 同僚の先生方および総合研究大学院大学の学生の皆様に感謝いたします.</p>
 </div><div class="piece" data-piece="4"><h2>AIの活用について</h2>
 </div><div class="piece" data-piece="5"><p>本ノートの作成にはChatGPT-6.3 AstraおよびClaude Opus 5.5を使用しました.
-主に, 校正やQuartoでの執筆サポート, 具体的な数値例の検証, 数学的な記述の正確性のチェックに活用しました.</p>
+主に, Quarto作成, Java script作成, 文章校正, 執筆サポート, 具体的な数値例の検証, 数学的な記述の正確性のチェックに活用しました.</p>
 </div></article><article id="ch-references"><div class="piece" data-piece="0"><h1>参考文献</h1>
 </div><div class="piece" data-piece="1"><div id="bib1"><p>[1] OpenAI (with community contributions). <em>Euclidean geometry in the asymptotic spectrum of tensors</em>. OpenAI Math Release preprint, community-revised version, December 10, 2026. <a href="https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/">https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/</a></p>
 </div></div><div class="piece" data-piece="2"><div id="bib2"><p>[2] A. Agresti. <em>Categorical Data Analysis</em>, 3rd ed. Wiley, 2013.</p>
@@ -4604,4 +4604,111 @@ for(const host of document.querySelectorAll('.extra[data-example]')){
  function observe(){for(const panel of panels)watch.observe(panel,{childList:true,subtree:true})}
  panels.forEach(format);observe();
 })();
-</script><script></script></body></html>
+
+/* TGfromStat settings 1 */
+;(function applyLabSettings(options){
+ for(const root of document.querySelectorAll('.lab')){
+  const k=root.dataset.kind||root.dataset.example,c=options[k];
+  if(!c)continue;
+  const one=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)],num=c.n||[],colors=c.colors||{};
+  const send=(el,type='input')=>el.dispatchEvent(new Event(type,{bubbles:true}));
+  const initialized=new Set();
+  function initial(){
+   initialized.clear();
+   for(const {s,v} of num){
+    const el=one(s);
+    if(el&&v!=null){
+     initialized.add(s);
+     el.value=v;send(el);
+     if(s==='input[data-amount]')one('[data-random]').click();
+    }
+   }
+   for(const action of c.actions||[]){
+    const el=one(action.s);
+    if(!el)continue;
+    if(el.tagName==='SELECT'){el.value=action.v;send(el,action.type)}
+    else el.click();
+   }
+  }
+  const bounds=num.filter(a=>a.min!=null||a.max!=null);
+  function limit(){
+   for(const {s,min,max} of bounds){
+    const el=one(s);if(!el)continue;
+    const pair=s==='input[data-q]'?one('[name=q]'):null;
+    if(min!=null){el.min=min;if(pair)pair.min=min}
+    if(max!=null){
+     el.max=k==='minkowski'&&s.includes('[data-n')?Math.min(max,Math.floor(256/+one(s.includes('n0')?'[data-n1]':'[data-n0]').value)):max;
+     if(pair)pair.max=max;
+    }
+   }
+  }
+  function put(el,value){
+   if(el&&value!=null&&el.textContent!==value)el.textContent=value;
+  }
+  const painted=new WeakMap();
+  function recolor(){
+   if(!Object.keys(colors).length)return;
+   for(const el of all('svg [stroke],svg [fill],[style]')){
+    for(const attr of ['fill','stroke','style']){
+     const raw=el.getAttribute(attr);if(!raw||painted.get(el)?.[attr]===raw)continue;
+     let next=raw.replace(/#1764b0|#c34b10|rgba?\(\s*(?:23,\s*100,\s*176|195,\s*75,\s*16)\s*[,)]/gi,t=>{
+      const color=colors[/1764b0|\(\s*23,/i.test(t)?'blue':'red'];if(!color)return t;
+      return t[0]==='#'?color:t.slice(0,t.indexOf('(')+1)+color.slice(1).match(/../g).map(x=>parseInt(x,16)).join(',')+t.slice(-1);
+     });
+     if(k==='semi'&&attr==='fill'&&el.matches('[data-point] circle[r="7"]')&&colors.dot)next=colors.dot;
+     if((k==='delta'||k==='axes')&&el.matches('[data-cell] rect')&&attr==='stroke'&&colors.edge)next=colors.edge;
+     if((k==='delta'||k==='axes')&&el.matches('[data-cell][aria-pressed=true] rect')&&attr==='fill'&&colors.cell)next=colors.cell;
+     if(next!==raw){el.setAttribute(attr,next);if(!painted.has(el))painted.set(el,{});painted.get(el)[attr]=el.getAttribute(attr)}
+    }
+   }
+  }
+  function draw(){
+   observer.disconnect();
+   put(one('.labtop strong'),c.title);put(one('.labtop button'),c.reset);
+   for(const {s,v} of num){
+    if(!s.includes('[data-tensor=')||initialized.has(s)||v==null)continue;
+    const el=one(s);
+    if(el){initialized.add(s);el.value=v;send(el)}
+   }
+   limit();
+   if(c.steps){
+    let i=-1;
+    function visit(parent){
+     for(const el of [...parent.children]){
+      if(el.matches('style,script'))continue;
+      if(el.matches('.product-step')){
+       i++;const step=c.steps[i];
+       if(step?.text!=null)put(el,'Step '+(i+1)+'　'+step.text);
+       if(step?.extra){
+        let p=el.nextElementSibling;
+        if(!p?.hasAttribute('data-added-note')){
+         p=document.createElement('div');p.dataset.addedNote='';p.style.whiteSpace='pre-wrap';el.after(p);
+        }
+        put(p,step.extra);
+        if(step.hide)p.style.setProperty('display','none','important');
+       }
+      }else if(el.querySelector('.product-step')){visit(el);continue}
+      if(c.steps[i]?.hide)el.style.setProperty('display','none','important');
+     }
+    }
+    visit(root);
+    for(const step of Object.values(c.steps))for(const [from,to] of step.notes||[]){
+     const target=all('div,p').find(el=>!el.querySelector('button,svg,table,div,input,select')&&el.textContent===from);
+     if(target){put(target,to);target.style.whiteSpace='pre-wrap'}
+    }
+   }
+   recolor();
+   observer.observe(root,{childList:true,subtree:true});
+  }
+  const observer=new MutationObserver(draw);
+  root.addEventListener('click',e=>{
+   if(e.target.closest('[data-action="reset"],[data-reset]')){
+    observer.disconnect();
+    setTimeout(()=>{initial();draw()},0);
+   }
+  },true);
+  initial();draw();
+ }
+})
+/* TG options */({"product":{"title":"インタラクティブモード：二つのテンソルの積"},"cp":{"title":"インタラクティブモード： CP 分解と CP ランク"},"tucker":{"title":"インタラクティブモード： 行列化と Tucker ランク"},"restriction":{"title":"インタラクティブモード： restriction","steps":{"3":{"notes":[["各行列の成分を直接編集できます。枠で囲んだ成分は、選択した P の成分が S の成分にどれだけ寄与するかを決めます。","各行列の成分を直接設定できます。"]]}}},"sum":{"title":"インタラクティブモード： 直和","steps":{"2":{"notes":[["図のマスを押すか、スライダーで添え字を選んで値を入力します。初期値は 1〜9 の整数です。分数は 1/3 のように入力できます。","図のセルを押すか、スライダーで添え字を選んで値を入力します。初期値は 1〜9 の整数です。分数は 1/3 のように入力できます。"]]},"3":{"notes":[["白いマスは S、灰色のマスは P の成分です。薄い点線のマスは常に 0 です。黒いマスは選択中の成分です。","白いセルは S、灰色のセルは P の成分です。薄い点線のセルは常に 0 です。黒いセルは選択中の成分です。"]]}}},"spectral":{"title":"インタラクティブモード： Tucker ランクと CP ランクと公理","steps":{"2":{"notes":[["図のマスを押すか、スライダーで添え字を選んで値を入力します。初期値は 1〜9 の整数です。分数は 1/3 のように入力できます。","図のセルを押すか、スライダーで添え字を選んで値を入力します。初期値は 1〜9 の整数です。分数は 1/3 のように入力できます。"]]},"4":{"notes":[["図のマスを押して、選んだ成分と左右の値を比べます。","図のセルを押して、選んだ成分と左右の値を比べます。"]]}}},"axes":{"title":"インタラクティブモード：添え字と値","steps":{"1":{"notes":[["小箱をクリックすると、その位置に対応する添え字の値が表示されます。","セルをクリックすると、その位置に対応する添え字の値が表示されます。"]]}}},"semi":{"title":"インタラクティブモード： Semidiversity と diversity"},"delta":{"title":"インタラクティブモード：spectral point から定まる集合関数","steps":{"1":{"notes":[["小箱を押すと、中に書かれた集合が A になります。軸名を押すと、その添え字だけを追加・解除できます。","セルを押すと、中に書かれた集合が A になります。添え字名を押すと、その添え字だけを追加・解除できます。"]]}}},"wire":{"title":"インタラクティブモード：Wire と擬距離","steps":{"3":{"notes":[["Step 2 で選んだ wire に対応するマスを黒で表示します。","Step 2 で選んだ wire に対応するセルを黒で表示します。"]]}}},"mean":{"title":"インタラクティブモード：平均幅"},"triangle":{"title":"インタラクティブモード：三角形配置が誘導する spectral point","steps":{"0":{"text":"座標 (添え字) の次元の設定"}}},"minkowski":{"title":"インタラクティブモード： Minkowski 和と平均幅"},"stiefel":{"title":"インタラクティブモード： Stiefel 多様体上の一様分布からのサンプリング"}});
+/* end TG settings */</script><script></script></body></html>
